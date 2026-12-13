@@ -62,3 +62,19 @@ data/
   splits.json    which videos are train / val
   labels/        Label Studio export (added in the next step)
 ```
+
+## Train / val / test (for publishing and fair comparison)
+
+Use the 3-way split once you have at least 3 videos (aim for 10+):
+
+```powershell
+python scripts\split_dataset.py data\frames --seed 0      # 70/15/15 by VIDEO, writes data\splits.json
+# ...label, then convert_labelstudio.py as before (it now also writes images\test)...
+python scripts\make_manifest.py data\yolo                 # manifest.csv + leakage / empty-class checks
+```
+
+- **Train** teaches the model. **Val** is for choosing settings while you train. **Test** is
+  touched only at the end and is what other people compare against. Never train on it.
+- Split by video, never by frame (neighbouring frames are near-identical).
+- Keep `--seed` fixed. If `make_manifest.py` says a class has 0 boxes in val/test (donkey carts and
+  potholes are rare), film more of that class in *new* videos; do not move single frames between splits.

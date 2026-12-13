@@ -47,3 +47,8 @@ Unit tests use synthetic images and a fake detector. The real detectors were nev
 - [ ] Pick a plate model (see `docs/POPIA.md` section 4). Check it loads with `cv2.dnn.readNetFromONNX` and `--dry-run` finds plates on 20 real SA frames. If your model's output layout is not one of the three supported, send me the output shape.
 - [ ] Dry-run report looks sensible, then eyeball 50+ blurred frames. Tune `--face-score`, `--plate-score`, `--pad`.
 - [ ] `verify_release.py` prints OK on a real release folder.
+
+## Split and manifest (needs your labels)
+- [ ] `split_dataset.py` on your real `data\frames` folder prints sensible video lists.
+- [ ] `convert_labelstudio.py` now writes `images\test` and a `test:` line in `dataset.yaml`; check the Kaggle notebook still trains (it only uses train/val).
+- [ ] `make_manifest.py data\yolo` runs on real labels. Rare classes (donkey_cart, pothole) may show up as errors until you film more.
