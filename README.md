@@ -19,7 +19,7 @@ folder, one script and one command.
 | 2. Extract frames | Run one command | `scripts/extract_frames.py`, `scripts/split_by_video.py` (see [docs/DATA_PLAN.md](docs/DATA_PLAN.md)) |
 | 3. Label | Draw boxes in Label Studio (the slow, important part) | `labelstudio/config.xml`, [docs/LABELLING_GUIDE.md](docs/LABELLING_GUIDE.md), `scripts/convert_labelstudio.py` |
 | 4. Train | Upload dataset to Kaggle, press Run | [`notebooks/train_yolo_kaggle.ipynb`](notebooks/train_yolo_kaggle.ipynb) |
-| 5. Benchmark | Run on your PC | `scripts/benchmark_trt.py` (PR 5) |
+| 5. Benchmark | Run on your PC | `scripts/benchmark_trt.py` |
 
 Which parts are **not tested yet** (they need your footage or your GPU) are listed in
 [docs/NEEDS_PC_TESTING.md](docs/NEEDS_PC_TESTING.md).
@@ -86,6 +86,64 @@ This makes `data\yolo\` (images, labels, `dataset.yaml`) ready to zip and upload
 
 Models: **YOLO26** from Ultralytics (`yolo26n.pt` nano, `yolo26s.pt` small, the notebook default).
 The notebook prints mAP50 / mAP50-95 overall and per class. Remember the AGPL-3.0 licence note above.
+
+## Step 5: benchmark on your GTX 1660 SUPER
+
+Goal: compare **ONNX Runtime (FP32)**, **TensorRT FP16** and **TensorRT INT8** on your own card.
+Put `best.onnx` (from Kaggle) in `models\`.
+
+### 5a. Install (Windows, PowerShell, venv active)
+```powershell
+nvidia-smi                       # shows your driver; update it from nvidia.com/drivers if it is old
+```
+1. Go to https://pytorch.org/get-started/locally/, choose *Windows / Pip / CUDA 12.x* and run the
+   command it shows (it contains an `--index-url ...cu12x` part). This installs torch with GPU support.
+2. Then:
+```powershell
+pip install -r requirements-bench.txt
+python scripts\benchmark_trt.py --check-env
+```
+`--check-env` prints your torch, ONNX Runtime and TensorRT versions and tells you what is missing.
+All three must be the **CUDA 12** builds. `requirements-bench.txt` pins `tensorrt-cu12` below version 11
+because TensorRT 11 removed the INT8 calibrator API this script uses.
+
+### 5b. Run
+```powershell
+python scripts\benchmark_trt.py --onnx models\best.onnx --images data\yolo\images\val
+```
+The first run **builds the engines**: FP16 takes about a minute, INT8 several. They are cached as
+`models\best.fp16.engine` / `best.int8.engine`. Engines are tied to your GPU and TensorRT version, so
+never share them. Add `--rebuild` after exporting a new `best.onnx`. For fair numbers, plug in the PC
+and close games and browsers.
+
+You get a table like this (numbers below are made up to show the shape, yours will differ):
+
+| Backend | Mean ms | p50 ms | p95 ms | FPS | Speed-up |
+|---|---|---|---|---|---|
+| ONNX Runtime FP32 (CUDA) | 9.00 | 8.90 | 9.80 | 111.1 | 1.00x |
+| TensorRT FP16 | 5.00 | 4.90 | 5.50 | 200.0 | 1.80x |
+| TensorRT INT8 | 4.50 | 4.40 | 5.00 | 222.2 | 2.00x |
+
+It is also saved to `models\benchmark_results.md`.
+
+**Read the numbers honestly:**
+- The 1660 SUPER (Turing, *GTX* series) has **no tensor cores**, the hardware that makes FP16/INT8
+  fast on RTX cards. Expect a modest FP16 gain, and INT8 may be no faster than FP16.
+- INT8 needs a **calibration set** (`--n-calib 200` frames from `--images`, ideally frames not in
+  validation). Bad calibration frames give a less accurate model. The script prints "output drift"
+  vs FP32 as a rough hint; the real check is accuracy: export a version and run `yolo val`.
+- Timing includes copying the frame to the GPU and back, but not decoding the image or drawing boxes.
+
+### 5c. Using WSL (Ubuntu) instead
+Same steps inside the Ubuntu terminal. Do **not** install an NVIDIA driver inside WSL: the Windows
+driver is shared. Check with `nvidia-smi` in WSL. Use `source .venv/bin/activate` and forward slashes.
+Install torch from pytorch.org (Linux / Pip / CUDA 12.x), then `pip install -r requirements-bench.txt`.
+If `pip install tensorrt-cu12` fails to fetch the NVIDIA libraries (it downloads from pypi.nvidia.com),
+install TensorRT 10.x from NVIDIA's download page for your OS and CUDA version and follow their Python wheel steps.
+
+## Your results
+
+Paste your table here after running step 5, with the date and your model (`yolo26s` or `yolo26n`).
 
 ## Folder map
 

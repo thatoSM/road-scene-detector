@@ -1,0 +1,4 @@
+# Benchmark extras. Install AFTER torch (see README step 5: torch comes from pytorch.org).
+# CUDA 12 stack. All three must agree on the CUDA major version.
+onnxruntime-gpu==1.26.0       # default CUDA 12.8 build
+tensorrt-cu12>=10,<11         # <11: the INT8 calibrator API was removed in TensorRT 11
