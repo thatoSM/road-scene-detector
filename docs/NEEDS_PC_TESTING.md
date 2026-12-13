@@ -59,3 +59,11 @@ Unit tests use synthetic images and a fake detector. The real detectors were nev
 - [ ] The card renders on Hugging Face (YAML front matter accepted, tables look right). Never tested on the real site: nothing was ever uploaded from the sandbox.
 - [ ] Upload: `pip install -r requirements-release.txt`, create a token at huggingface.co/settings/tokens with *write* access, then in PowerShell `$env:HF_TOKEN = "hf_..."` and re-run with `--upload --i-checked-samples`. It makes a **private** dataset repo first; make it public in the HF settings only after you looked at it.
 - [ ] Fill in the dataset-card sentence about the takedown email with a mailbox you really read.
+
+## Model benchmark on the test split (needs your labels and weights)
+Only the metric code, decoding and reporting are unit-tested (fake dataset, fake predictors). No real model was run.
+- [ ] `pip install onnxruntime` then `python scripts\benchmark_models.py --weights models\best.onnx --data data\yolo` runs on your Kaggle-trained ONNX. If it errors about output shape, send me the shape printed by `onnxruntime`. Supported: `(1,4+nc,N)`, `(1,N,4+nc)` and end-to-end `(1,N,6)`.
+- [ ] Same with `models\best.pt` (needs `pip install ultralytics`).
+- [ ] mAP50 is in the same ballpark as `yolo val ... split=test` (within about 0.01-0.03). A big gap means a decoding bug; tell me.
+- [ ] With `onnxruntime-gpu` the Runtime column says `CUDAExecutionProvider`.
+- [ ] Commit your first real `results\*.json` and rebuild `results\LEADERBOARD.md`.

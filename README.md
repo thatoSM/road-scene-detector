@@ -153,6 +153,21 @@ python scripts\build_release.py --repo-id YOURNAME/road-scene-za --author "Your 
 ```
 That builds `release\` and checks it but **uploads nothing**. Upload only with `--upload --i-checked-samples`.
 
+## Step 8: benchmark any model on the test split
+
+Anyone (you or other people with the published dataset) can score a model the same way.
+Needs the `test` split (`data\yolo\images\test`, or the downloaded dataset). `pip install onnxruntime`
+(or `onnxruntime-gpu`) for `.onnx`, `pip install ultralytics` for `.pt`.
+
+```powershell
+python scripts\benchmark_models.py --weights models\best.onnx --data data\yolo --name yolo26s-mine
+python scripts\benchmark_models.py --leaderboard results
+```
+You get mAP50, mAP50-95, per-class AP, precision, recall and latency as a Markdown table
+plus `results\<name>.json`. Format and how to add your result: [results/README.md](results/README.md).
+One evaluator scores every model, so numbers are comparable (they can differ a little from
+Ultralytics' own `yolo val`).
+
 ## Your results
 
 Paste your table here after running step 5, with the date and your model (`yolo26s` or `yolo26n`).
