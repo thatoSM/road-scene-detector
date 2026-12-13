@@ -20,6 +20,7 @@ folder, one script and one command.
 | 3. Label | Draw boxes in Label Studio (the slow, important part) | `labelstudio/config.xml`, [docs/LABELLING_GUIDE.md](docs/LABELLING_GUIDE.md), `scripts/convert_labelstudio.py` |
 | 4. Train | Upload dataset to Kaggle, press Run | [`notebooks/train_yolo_kaggle.ipynb`](notebooks/train_yolo_kaggle.ipynb) |
 | 5. Benchmark | Run on your PC | `scripts/benchmark_trt.py` |
+| 6. Publish (optional) | Choose a plate model, eyeball blurred samples | `scripts/blur_frames.py`, `scripts/verify_release.py`, [docs/POPIA.md](docs/POPIA.md) |
 
 Which parts are **not tested yet** (they need your footage or your GPU) are listed in
 [docs/NEEDS_PC_TESTING.md](docs/NEEDS_PC_TESTING.md).
