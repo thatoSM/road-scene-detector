@@ -18,3 +18,10 @@ Tick the box and note any problem when you have tried it.
 - [ ] `labelstudio/config.xml` loads (Settings > Labeling Interface > Code) and hotkeys 1-6 work.
 - [ ] A real Label Studio **JSON** export converts with `convert_labelstudio.py`. Tests use a hand-built export that follows the documented format, not a real one.
 - [ ] Image paths in a real export (`/data/local-files/?d=...`) resolve to your frames. If many show "missing on disk", send the first task of your export.
+
+## Kaggle training (needs your Kaggle account, phone-verified for GPU + Internet)
+- [ ] The notebook runs top to bottom on a Kaggle GPU. It was **never executed**: only checked that every cell is valid Python and uses Ultralytics 8.4 APIs (`train`, `val`, `box.maps`, `export`) I confirmed in the package source.
+- [ ] Your zipped `data\yolo` shows up under `/kaggle/input` and the dataset cell finds `dataset.yaml`.
+- [ ] `yolo26s.pt` downloads (needs Internet = On). If your Ultralytics version lacks it, set `MODEL = "yolo11s.pt"`.
+- [ ] If CUDA runs out of memory lower `BATCH` to 8.
+- [ ] `export/best.onnx` downloads from the Output tab and loads in the benchmark step.
