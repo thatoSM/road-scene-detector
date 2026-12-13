@@ -1,0 +1,14 @@
+<!-- Paste this into Label Studio: Project > Settings > Labeling Interface > Code.
+     Label values MUST match roadscene/classes.py (tests check this).
+     Hotkeys 1-6 let you label without touching the sidebar. -->
+<View>
+  <Image name="image" value="$image" zoom="true" zoomControl="true"/>
+  <RectangleLabels name="label" toName="image" strokeWidth="2">
+    <Label value="taxi" background="#f5a623" hotkey="1"/>
+    <Label value="bakkie" background="#4a90e2" hotkey="2"/>
+    <Label value="pedestrian" background="#d0021b" hotkey="3"/>
+    <Label value="pothole" background="#7b3f00" hotkey="4"/>
+    <Label value="robot" background="#7ed321" hotkey="5"/>
+    <Label value="donkey_cart" background="#9013fe" hotkey="6"/>
+  </RectangleLabels>
+</View>

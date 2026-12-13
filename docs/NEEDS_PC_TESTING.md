@@ -11,3 +11,10 @@ Tick the box and note any problem when you have tried it.
 - [ ] Default thresholds (`--blur-threshold 60`, `--dup-threshold 4`) keep sensible frames on your footage. Tune them if not.
 
 - [ ] Step 0 setup commands in the README work on your Windows PC.
+
+## Labelling
+- [ ] `pip install label-studio` works in a fresh venv, and `label-studio start` opens at localhost:8080.
+- [ ] The PowerShell env-var lines (local files serving) let Label Studio show your frames. The Label Studio docs only show Windows `cmd` syntax; the PowerShell version is untested.
+- [ ] `labelstudio/config.xml` loads (Settings > Labeling Interface > Code) and hotkeys 1-6 work.
+- [ ] A real Label Studio **JSON** export converts with `convert_labelstudio.py`. Tests use a hand-built export that follows the documented format, not a real one.
+- [ ] Image paths in a real export (`/data/local-files/?d=...`) resolve to your frames. If many show "missing on disk", send the first task of your export.
