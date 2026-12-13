@@ -142,6 +142,17 @@ Install torch from pytorch.org (Linux / Pip / CUDA 12.x), then `pip install -r r
 If `pip install tensorrt-cu12` fails to fetch the NVIDIA libraries (it downloads from pypi.nvidia.com),
 install TensorRT 10.x from NVIDIA's download page for your OS and CUDA version and follow their Python wheel steps.
 
+## Step 6-7: publish the dataset (optional)
+
+Read [docs/POPIA.md](docs/POPIA.md) and [docs/LICENSING.md](docs/LICENSING.md) first.
+
+```powershell
+python scripts\make_manifest.py data\yolo
+python scripts\build_release.py --repo-id YOURNAME/road-scene-za --author "Your Name" `
+  --takedown-email you@example.com --collection "Vaal Triangle, Dec 2026" --camera "Phone model, 1080p"
+```
+That builds `release\` and checks it but **uploads nothing**. Upload only with `--upload --i-checked-samples`.
+
 ## Your results
 
 Paste your table here after running step 5, with the date and your model (`yolo26s` or `yolo26n`).
@@ -155,7 +166,7 @@ Paste your table here after running step 5, with the date and your model (`yolo2
 | `scripts/` | Command-line tools, one per pipeline step |
 | `notebooks/` | The Kaggle training notebook |
 | `models/` | Trained weights (`.pt`, `.onnx`) and TensorRT engines. Also git-ignored |
-| `docs/` | Guides: labelling, testing notes |
+| `docs/` | Guides: labelling, POPIA, licensing, testing notes |
 | `roadscene/` | Shared Python code. `classes.py` is the single list of classes |
 | `tests/` | Automatic tests (run in CI on every pull request) |
 

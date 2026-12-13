@@ -52,3 +52,10 @@ Unit tests use synthetic images and a fake detector. The real detectors were nev
 - [ ] `split_dataset.py` on your real `data\frames` folder prints sensible video lists.
 - [ ] `convert_labelstudio.py` now writes `images\test` and a `test:` line in `dataset.yaml`; check the Kaggle notebook still trains (it only uses train/val).
 - [ ] `make_manifest.py data\yolo` runs on real labels. Rare classes (donkey_cart, pothole) may show up as errors until you film more.
+
+## Release folder and Hugging Face upload (needs your data and your account)
+- [ ] `python scripts\build_release.py ...` (no `--upload`) builds `release\` from your real `data\yolo` and `data\blurred`, and ends with "Release folder ready and checked".
+- [ ] `release\README.md` has no `TODO` text left and every fact in it (dates, camera, region) is true. I could not know them, so you pass them on the command line.
+- [ ] The card renders on Hugging Face (YAML front matter accepted, tables look right). Never tested on the real site: nothing was ever uploaded from the sandbox.
+- [ ] Upload: `pip install -r requirements-release.txt`, create a token at huggingface.co/settings/tokens with *write* access, then in PowerShell `$env:HF_TOKEN = "hf_..."` and re-run with `--upload --i-checked-samples`. It makes a **private** dataset repo first; make it public in the HF settings only after you looked at it.
+- [ ] Fill in the dataset-card sentence about the takedown email with a mailbox you really read.
