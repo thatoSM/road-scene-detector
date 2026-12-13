@@ -17,7 +17,7 @@ folder, one script and one command.
 |------|---------------|------------------------|
 | 1. Film | Record 5-15 min phone clips (landscape, 1080p) | - |
 | 2. Extract frames | Run one command | `scripts/extract_frames.py`, `scripts/split_by_video.py` (see [docs/DATA_PLAN.md](docs/DATA_PLAN.md)) |
-| 3. Label | Draw boxes in Label Studio (the slow, important part) | `labelstudio/config.xml`, `docs/LABELLING_GUIDE.md`, `scripts/convert_labelstudio.py` (PR 3) |
+| 3. Label | Draw boxes in Label Studio (the slow, important part) | `labelstudio/config.xml`, [docs/LABELLING_GUIDE.md](docs/LABELLING_GUIDE.md), `scripts/convert_labelstudio.py` |
 | 4. Train | Upload dataset to Kaggle, press Run | `notebooks/train_yolo_kaggle.ipynb` (PR 4) |
 | 5. Benchmark | Run on your PC | `scripts/benchmark_trt.py` (PR 5) |
 
@@ -64,10 +64,22 @@ python scripts\split_by_video.py data\frames --val-fraction 0.2
 You get `data\frames\<video>\*.jpg` and `data\splits.json` (train/val chosen **by video** so
 the validation score is honest).
 
+## Step 3: label in Label Studio, convert to YOLO format
+
+Follow [docs/LABELLING_GUIDE.md](docs/LABELLING_GUIDE.md): install Label Studio, paste
+`labelstudio/config.xml`, draw boxes, export as **JSON**, then:
+
+```powershell
+python scripts\convert_labelstudio.py data\labels\export.json
+```
+
+This makes `data\yolo\` (images, labels, `dataset.yaml`) ready to zip and upload to Kaggle.
+
 ## Folder map
 
 | Folder | What lives there |
 |--------|------------------|
+| `labelstudio/` | The Label Studio interface config (XML) |
 | `data/` | Your videos, frames and labels. **Git ignores it**, so nothing private is uploaded |
 | `scripts/` | Command-line tools, one per pipeline step |
 | `notebooks/` | The Kaggle training notebook |
