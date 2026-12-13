@@ -128,7 +128,7 @@ def release_problems(release: Path, originals: Path | None, allow_no_plates: boo
 
 def upload(release: Path, repo_id: str, private: bool = True, token: str | None = None,
            api_factory: Callable | None = None) -> str:
-    """Upload with huggingface_hub. The token comes from the caller (env var or cached login), never asked for."""
+    """Upload with huggingface_hub. The token comes from the caller (env or cached login); never asked for."""
     if api_factory is None:
         from huggingface_hub import HfApi  # imported late: only needed when you actually upload
         api_factory = HfApi
