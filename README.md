@@ -16,7 +16,7 @@ folder, one script and one command.
 | Step | You (by hand) | Automated by this repo |
 |------|---------------|------------------------|
 | 1. Film | Record 5-15 min phone clips (landscape, 1080p) | - |
-| 2. Extract frames | Run one command | `scripts/extract_frames.py` (done in PR 2) |
+| 2. Extract frames | Run one command | `scripts/extract_frames.py`, `scripts/split_by_video.py` (see [docs/DATA_PLAN.md](docs/DATA_PLAN.md)) |
 | 3. Label | Draw boxes in Label Studio (the slow, important part) | `labelstudio/config.xml`, `docs/LABELLING_GUIDE.md`, `scripts/convert_labelstudio.py` (PR 3) |
 | 4. Train | Upload dataset to Kaggle, press Run | `notebooks/train_yolo_kaggle.ipynb` (PR 4) |
 | 5. Benchmark | Run on your PC | `scripts/benchmark_trt.py` (PR 5) |
@@ -50,6 +50,19 @@ pip install -r requirements.txt
 
 If PowerShell refuses to run the activate script, run
 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once and try again.
+
+## Step 1-2: film and extract frames
+
+Read [docs/DATA_PLAN.md](docs/DATA_PLAN.md) first (what to film, how much). Then copy your
+phone videos into `data\videos\` and run:
+
+```powershell
+python scripts\extract_frames.py data\videos --out data\frames --every 15
+python scripts\split_by_video.py data\frames --val-fraction 0.2
+```
+
+You get `data\frames\<video>\*.jpg` and `data\splits.json` (train/val chosen **by video** so
+the validation score is honest).
 
 ## Folder map
 
