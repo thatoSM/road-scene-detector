@@ -1,0 +1,16 @@
+# Your footage and frames are big and personal - never commit them.
+data/*
+!data/.gitkeep
+# Trained weights and TensorRT engines are big too (share via Kaggle/Drive).
+models/*
+!models/.gitkeep
+*.pt
+*.onnx
+*.engine
+*.trt
+.venv/
+__pycache__/
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+.ipynb_checkpoints/

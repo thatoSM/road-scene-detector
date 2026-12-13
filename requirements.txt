@@ -1,0 +1,4 @@
+# Everything the data scripts need (frame extraction, label conversion).
+numpy
+opencv-python-headless
+pyyaml
