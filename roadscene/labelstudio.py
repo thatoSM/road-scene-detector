@@ -139,6 +139,7 @@ def convert(
         "path": ".",  # relative to this file; the Kaggle notebook rewrites it
         "train": "images/train",
         "val": "images/val",
+        **({"test": "images/test"} if (out_dir / "images" / "test").is_dir() else {}),
         "names": dict(enumerate(class_names)),
     }, sort_keys=False))
     return stats
