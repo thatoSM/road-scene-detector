@@ -39,3 +39,11 @@ Only the pure helpers (letterbox preprocessing, timing loop, table) are unit-tes
 - [ ] Results table printed and saved; paste it into the README "Your results" section.
 - [ ] Same on WSL (optional).
 - [ ] Output drift is only a hint: check real accuracy with `yolo val` on an INT8 export.
+
+## Privacy blur and release gate (needs your footage)
+Unit tests use synthetic images and a fake detector. The real detectors were never run.
+- [ ] `python scripts\fetch_privacy_models.py` downloads the YuNet face model. I could not reach huggingface.co from the sandbox, so the file name `face_detection_yunet_2023mar.onnx` is unverified. If it 404s, open the model page and save the float `.onnx` as `models\privacy\face_detection_yunet.onnx`. Note the printed sha256.
+- [ ] `cv2.FaceDetectorYN` loads it with the pinned `opencv-python-headless` (needs OpenCV 4.5.4 or newer).
+- [ ] Pick a plate model (see `docs/POPIA.md` section 4). Check it loads with `cv2.dnn.readNetFromONNX` and `--dry-run` finds plates on 20 real SA frames. If your model's output layout is not one of the three supported, send me the output shape.
+- [ ] Dry-run report looks sensible, then eyeball 50+ blurred frames. Tune `--face-score`, `--plate-score`, `--pad`.
+- [ ] `verify_release.py` prints OK on a real release folder.
