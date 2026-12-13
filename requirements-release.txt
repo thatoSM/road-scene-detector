@@ -1,0 +1,1 @@
+huggingface_hub>=0.30   # only for the optional --upload step of build_release.py
