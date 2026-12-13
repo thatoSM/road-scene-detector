@@ -25,3 +25,17 @@ Tick the box and note any problem when you have tried it.
 - [ ] `yolo26s.pt` downloads (needs Internet = On). If your Ultralytics version lacks it, set `MODEL = "yolo11s.pt"`.
 - [ ] If CUDA runs out of memory lower `BATCH` to 8.
 - [ ] `export/best.onnx` downloads from the Output tab and loads in the benchmark step.
+
+## TensorRT benchmark (needs your GTX 1660 SUPER)
+Only the pure helpers (letterbox preprocessing, timing loop, table) are unit-tested. The GPU code was
+**never run**. I checked the TensorRT 10.16 Python bindings contain every call used
+(`build_serialized_network`, `IInt8EntropyCalibrator2`, `execute_async_v3`, `set_tensor_address`,
+`parse_from_file`, ...), but nothing more.
+- [ ] `pip install -r requirements-bench.txt` succeeds on Windows (tensorrt-cu12 downloads libs from pypi.nvidia.com).
+- [ ] `python scripts\benchmark_trt.py --check-env` reports torch CUDA, ORT `CUDAExecutionProvider` and tensorrt 10.x.
+- [ ] ONNX Runtime really uses CUDA (no "fell back to CPU" warning). If the DLLs do not load, match the CUDA versions of torch and onnxruntime-gpu.
+- [ ] FP16 engine builds and runs. The YOLO26 ONNX export may contain ops TensorRT does not like; if parsing fails, send the error text.
+- [ ] INT8 engine builds with 200 calibration frames, runs, and `output drift` looks small.
+- [ ] Results table printed and saved; paste it into the README "Your results" section.
+- [ ] Same on WSL (optional).
+- [ ] Output drift is only a hint: check real accuracy with `yolo val` on an INT8 export.
