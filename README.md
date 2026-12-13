@@ -18,7 +18,7 @@ folder, one script and one command.
 | 1. Film | Record 5-15 min phone clips (landscape, 1080p) | - |
 | 2. Extract frames | Run one command | `scripts/extract_frames.py`, `scripts/split_by_video.py` (see [docs/DATA_PLAN.md](docs/DATA_PLAN.md)) |
 | 3. Label | Draw boxes in Label Studio (the slow, important part) | `labelstudio/config.xml`, [docs/LABELLING_GUIDE.md](docs/LABELLING_GUIDE.md), `scripts/convert_labelstudio.py` |
-| 4. Train | Upload dataset to Kaggle, press Run | `notebooks/train_yolo_kaggle.ipynb` (PR 4) |
+| 4. Train | Upload dataset to Kaggle, press Run | [`notebooks/train_yolo_kaggle.ipynb`](notebooks/train_yolo_kaggle.ipynb) |
 | 5. Benchmark | Run on your PC | `scripts/benchmark_trt.py` (PR 5) |
 
 Which parts are **not tested yet** (they need your footage or your GPU) are listed in
@@ -74,6 +74,18 @@ python scripts\convert_labelstudio.py data\labels\export.json
 ```
 
 This makes `data\yolo\` (images, labels, `dataset.yaml`) ready to zip and upload to Kaggle.
+
+## Step 4: train on Kaggle (free GPU)
+
+1. Zip `data\yolo` and upload it at kaggle.com > Datasets > New Dataset (set **Private**).
+2. kaggle.com > Code > New Notebook > File > **Import Notebook** > upload
+   `notebooks/train_yolo_kaggle.ipynb`.
+3. Right sidebar: **Add Input** (your dataset), **Accelerator = GPU P100 or T4**, **Internet = On**
+   (Kaggle asks for phone verification once).
+4. **Run All**, then *Save Version* and download `export/best.onnx` from the Output tab into `models\`.
+
+Models: **YOLO26** from Ultralytics (`yolo26n.pt` nano, `yolo26s.pt` small, the notebook default).
+The notebook prints mAP50 / mAP50-95 overall and per class. Remember the AGPL-3.0 licence note above.
 
 ## Folder map
 
