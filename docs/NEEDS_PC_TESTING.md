@@ -67,3 +67,13 @@ Only the metric code, decoding and reporting are unit-tested (fake dataset, fake
 - [ ] mAP50 is in the same ballpark as `yolo val ... split=test` (within about 0.01-0.03). A big gap means a decoding bug; tell me.
 - [ ] With `onnxruntime-gpu` the Runtime column says `CUDAExecutionProvider`.
 - [ ] Commit your first real `results\*.json` and rebuild `results\LEADERBOARD.md`.
+
+## openpilot study lesson (needs internet and your weights)
+Written without access to comma's servers. Only the pure helpers (route names, segment slices, size cap,
+.env flag, summary table) are unit-tested; no real route was ever fetched.
+- [ ] `python scripts\openpilot_route_size.py "a2a0ccea32023010|2023-07-27--13-01-19" --segments 0:3` prints sizes and a total. If it says `Could not read the file list`, the files endpoint in `roadscene/openpilot_study.py` (`FILES_API`) is wrong or the route is private: tell me the error text.
+- [ ] The printed total really is under 500 MB for 3 segments, and `--download` creates `data\openpilot\<route>\0_qcamera.ts`.
+- [ ] `python scripts\yolo_on_route.py ... --weights models\best.onnx` prints `Running on CPUExecutionProvider`, writes the boxed video, and OpenCV can open the `.ts` (otherwise convert with ffmpeg).
+- [ ] With `ROADSCENE_GPU=1` in `.env` it prints a GPU temperature and runs on `CUDAExecutionProvider`; with the GPU hot (80 C or more) it refuses.
+- [ ] Check the lesson's facts: does `replay --demo` exist in the build you get, and is the old-wiki size table (qlog ~1 MB, qcamera ~12 MB per minute) still about right? Fix `docs/OPENPILOT_LESSON.md` if not.
+- [ ] Optional Part 5 (openpilot install in WSL): measure the real download and disk size before agreeing to it.

@@ -168,6 +168,20 @@ plus `results\<name>.json`. Format and how to add your result: [results/README.m
 One evaluator scores every model, so numbers are comparable (they can differ a little from
 Ultralytics' own `yolo val`).
 
+## Step 9: study openpilot (optional lesson)
+
+Read [docs/OPENPILOT_LESSON.md](docs/OPENPILOT_LESSON.md): how openpilot's driving model and replay tools
+work, and how it differs from your YOLO model. The hands-on part checks a public sample route's size
+(refuses over 500 MB), then runs your detector on its video on the **CPU** (GPU only with `ROADSCENE_GPU=1` in `.env`):
+
+```powershell
+python scripts\openpilot_route_size.py "a2a0ccea32023010|2023-07-27--13-01-19" --segments 0:3
+python scripts\openpilot_route_size.py "a2a0ccea32023010|2023-07-27--13-01-19" --segments 0:3 --download
+python scripts\yolo_on_route.py data\openpilot\<route>\0_qcamera.ts --weights models\best.onnx
+```
+Everything downloads into `data\openpilot\`: delete that folder to get the space back.
+Ideas that are not free or need hardware are in [BACKLOG.md](BACKLOG.md).
+
 ## Your results
 
 Paste your table here after running step 5, with the date and your model (`yolo26s` or `yolo26n`).
