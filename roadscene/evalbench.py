@@ -201,10 +201,14 @@ def decode_detections(
 class OnnxPredictor:
     """ONNX Runtime. Uses the GPU if onnxruntime-gpu is installed, otherwise CPU; says which in `provider`."""
 
-    def __init__(self, path: Path, size: int = 640):
+    def __init__(self, path: Path, size: int = 640, use_gpu: bool | None = None):
+        # use_gpu=None keeps the old behaviour (GPU if available); False forces CPU (the lesson default).
         import onnxruntime as ort  # lazy: not needed for tests or for .pt files
         have = ort.get_available_providers()
-        wanted = [p for p in ("CUDAExecutionProvider", "CPUExecutionProvider") if p in have]
+        order = ("CUDAExecutionProvider", "CPUExecutionProvider")
+        if use_gpu is False:
+            order = ("CPUExecutionProvider",)
+        wanted = [p for p in order if p in have]
         self.sess = ort.InferenceSession(str(path), providers=wanted)
         self.provider = self.sess.get_providers()[0]
         self.input = self.sess.get_inputs()[0].name
